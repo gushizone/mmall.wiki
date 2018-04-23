@@ -111,6 +111,22 @@
 
   > 使用 `mysql` 的 **`ifnull`** 避免 `null` 无法被 `dao` 的 `int` 接收。
 
+## 收货地址接口
+
+> 对于用户隐私信息，时刻注意 `横向越权问题` 。
+
+- **增加收货地址**
+
+  > **获取自增主键** ：`useGeneratedKeys="true" keyProperty="id"` 等。
+
+- **删除收货地址**
+
+- **修改收货地址**
+
+- **查询单个收货地址**
+
+- **查询所有收货地址**
+
 # 后台
 
 ## 用户接口
@@ -242,6 +258,26 @@
     PRIMARY KEY (`id`),
     KEY `user_id_index` (`user_id`) USING BTREE
   ) ENGINE=InnoDB AUTO_INCREMENT=129 DEFAULT CHARSET=utf8;
+  ````
+
+- 收货地址表
+
+  ````sql
+  CREATE TABLE `mmall_shipping` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `user_id` int(11) DEFAULT NULL COMMENT '用户id',
+    `receiver_name` varchar(20) DEFAULT NULL COMMENT '收货姓名',
+    `receiver_phone` varchar(20) DEFAULT NULL COMMENT '收货固定电话',
+    `receiver_mobile` varchar(20) DEFAULT NULL COMMENT '收货移动电话',
+    `receiver_province` varchar(20) DEFAULT NULL COMMENT '省份',
+    `receiver_city` varchar(20) DEFAULT NULL COMMENT '城市',
+    `receiver_district` varchar(20) DEFAULT NULL COMMENT '区/县',
+    `receiver_address` varchar(200) DEFAULT NULL COMMENT '详细地址',
+    `receiver_zip` varchar(6) DEFAULT NULL COMMENT '邮编',
+    `create_time` datetime DEFAULT NULL,
+    `update_time` datetime DEFAULT NULL,
+    PRIMARY KEY (`id`)
+  ) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8;
   ````
 
   ​
