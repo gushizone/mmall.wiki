@@ -13,10 +13,13 @@
 
 - **常用工具类**
 
-  | 常用工具类            | 说明                |
-  | ---------------- | ----------------- |
-  | `MD5Util`        | 带 `slat` 盐值的加密实现。 |
-  | `PropertiesUtil` | web项目属性文件的读取。     |
+  | 常用工具类            | 说明                                       |
+  | ---------------- | ---------------------------------------- |
+  | `MD5Util`        | 带 `slat` 盐值的加密实现。                        |
+  | `PropertiesUtil` | web项目 `Properties` 属性文件的读取。              |
+  | `DateTimeUtil`   | 利用 `joda-time` 进行日期格式化。                  |
+  | `BigDecimalUtil` | 利用 `BigDecimal` 进行商业运行（解决 `Java浮点型` 运算精度丢失问题）。 |
+  | `FTPUtil`        | 利用 `FTPClient` 进行上传（多服务器）。               |
 
 # 开发利器
 
