@@ -62,13 +62,103 @@
     - 检查密保问题答案
     - 重置密码
 
+## 产品接口
+
+> 新建vo： `ProductDetailVo` ， `ProductListVo` 。
+>
+> - **`guava`** ：工具类使用。
+> - **`joda-time`** ：对时间类型进行格式化 。
+
+- **获取产品详情**
+
+  > 根据id获取，根据需求，只对在售状态的产品进行展示。
+
+- **产品搜索**
+
+  > 根据品类id或关键字搜索，返回列表。
+
+  - 拼接模糊查询。
+  - 空结果集分页处理。
+  - **`pageHelper动态排序`** 。
+
+## 购物车接口
+
+> 新建vo：`CartProductVo` ， `CartVo` 。
+>
+> - **Java浮点型运算丢失精度** ：使用 `BigDecimal` 的 `String` 型构造器等。
+> - 统一重载购物车数据：根据库存和需求进行限制处理。
+
+- **查询购物车**
+
+- **购物车添加商品** 
+
+  > 购物车内是否存在该商品条目。
+
+- **更新购物车**
+
+- **从购物车内删除商品**
+
+  > 支持批量删除，使用 `,` 分隔： `guava` 的 `Splitter` 。
+
+- **勾选选中操作**
+
+  > 复用实现：全选，全反选，单选，取消单选。
+
+- **获取购物车内商品总数**
+
+  > 使用 `mysql` 的 **`ifnull`** 避免 `null` 无法被 `dao` 的 `int` 接收。
+
 # 后台
 
 ## 用户接口
 
-- 管理员登陆
+- **管理员登陆**
 
-  > 反正 **`纵向越权`** ，验证用户角色。
+  > 避免 **`纵向越权`** ，验证用户角色。
+
+## 品类接口
+
+- **获取品类子节点（平级）**
+
+- **增加品类节点**
+
+- **修改品类名字**
+
+- **获取当前分类id及递归子节点id**
+
+  > 基于java的 **递归算法** ，**去重** 。
+
+## 产品接口
+
+> 新建vo： `ProductDetailVo` ， `ProductListVo` 。
+>
+> - **`guava`** ：工具类使用。
+> - **`joda-time`** ：对时间类型进行格式化 。
+
+- **产品保存**
+
+  > 根据参数有无id，决定add/update
+
+- **产品上下架**
+
+- **获取产品详情**
+
+- **获取所有产品列表**
+
+  - **`利用pageHelper分页`**
+
+- **搜索产品**
+
+  > 根据id或名字搜索。
+
+- **文件上传（图片）**
+
+  - **`流读取Properties配置`** 。
+  - **`利用 FTPClient 和SpringMVC文件上传，支持多服务器`** 。
+
+- **富文本图片上传**
+
+  > 配合前端 **`simditor` 插件** ，上传图片富文本。
 
 # 附录
 
@@ -100,4 +190,42 @@
   ) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8;
   ````
 
-  ​
+- 品类表
+
+  ````sql
+  CREATE TABLE `mmall_category` (
+    `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '类别Id',
+    `parent_id` int(11) DEFAULT NULL COMMENT '父类别id当id=0时说明是根节点,一级类别',
+    `name` varchar(50) DEFAULT NULL COMMENT '类别名称',
+    `status` tinyint(1) DEFAULT '1' COMMENT '类别状态1-正常,2-已废弃',
+    `sort_order` int(4) DEFAULT NULL COMMENT '排序编号,同类展示顺序,数值相等则自然排序',
+    `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+    PRIMARY KEY (`id`)
+  ) ENGINE=InnoDB AUTO_INCREMENT=100032 DEFAULT CHARSET=utf8;
+  ````
+
+- 产品表
+
+  ````sql
+  CREATE TABLE `mmall_product` (
+    `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '商品id',
+    `category_id` int(11) NOT NULL COMMENT '分类id,对应mmall_category表的主键',
+    `name` varchar(100) NOT NULL COMMENT '商品名称',
+    `subtitle` varchar(200) DEFAULT NULL COMMENT '商品副标题',
+    `main_image` varchar(500) DEFAULT NULL COMMENT '产品主图,url相对地址',
+    `sub_images` text COMMENT '图片地址,json格式,扩展用',
+    `detail` text COMMENT '商品详情',
+    `price` decimal(20,2) NOT NULL COMMENT '价格,单位-元保留两位小数',
+    `stock` int(11) NOT NULL COMMENT '库存数量',
+    `status` int(6) DEFAULT '1' COMMENT '商品状态.1-在售 2-下架 3-删除',
+    `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+    PRIMARY KEY (`id`)
+  ) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8;
+  ````
+
+- ​
+
+
+
