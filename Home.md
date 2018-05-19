@@ -127,6 +127,24 @@
 
 - **查询所有收货地址**
 
+## 支付接口★
+
+> [集成支付宝的扫码支付功能]()
+
+- **订单支付（预下单）**
+
+  > 整合支付宝扫码支付预下单功能。
+
+- **支付宝回调（完成交易）**
+
+  - [SDK验签]()
+  - `自行验证` 及 `过滤重复通知`
+  - `修改订单状态` 及 `记录支付信息`
+
+- **查询订单支付状态**
+
+  > 轮询接口（数据库）
+
 # 后台
 
 ## 用户接口
@@ -181,16 +199,16 @@
 
 # 附录
 
-### 横向越权 & 纵向越权
+## 横向越权 & 纵向越权
 
 > 常见的安全漏洞。
 
 - **横向越权** ：攻击者尝试访问与他拥有相同权限的用户资源。
 - **纵向越权** ：低级别攻击者尝试访问高级别用户的资源。
 
-### 表结构
+## 表结构
 
-- 用户表
+- **用户表** 
 
   ````sql
   CREATE TABLE `mmall_user` (
@@ -209,7 +227,7 @@
   ) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8;
   ````
 
-- 品类表
+- **品类表** 
 
   ````sql
   CREATE TABLE `mmall_category` (
@@ -224,7 +242,7 @@
   ) ENGINE=InnoDB AUTO_INCREMENT=100032 DEFAULT CHARSET=utf8;
   ````
 
-- 产品表
+- **产品表** 
 
   ````sql
   CREATE TABLE `mmall_product` (
@@ -244,7 +262,7 @@
   ) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8;
   ````
 
-- 购物车表
+- **购物车表** 
 
   ````sql
   CREATE TABLE `mmall_cart` (
@@ -260,7 +278,7 @@
   ) ENGINE=InnoDB AUTO_INCREMENT=129 DEFAULT CHARSET=utf8;
   ````
 
-- 收货地址表
+- **收货地址表** 
 
   ````sql
   CREATE TABLE `mmall_shipping` (
@@ -280,7 +298,69 @@
   ) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8;
   ````
 
-  ​
+- **订单表**
+
+  ````sql
+  CREATE TABLE `mmall_order` (
+    `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '订单id',
+    `order_no` bigint(20) DEFAULT NULL COMMENT '订单号',
+    `user_id` int(11) DEFAULT NULL COMMENT '用户id',
+    `shipping_id` int(11) DEFAULT NULL,
+    `payment` decimal(20,2) DEFAULT NULL COMMENT '实际付款金额,单位是元,保留两位小数',
+    `payment_type` int(4) DEFAULT NULL COMMENT '支付类型,1-在线支付',
+    `postage` int(10) DEFAULT NULL COMMENT '运费,单位是元',
+    `status` int(10) DEFAULT NULL COMMENT '订单状态:0-已取消-10-未付款，20-已付款，40-已发货，50-交易成功，60-交易关闭',
+    `payment_time` datetime DEFAULT NULL COMMENT '支付时间',
+    `send_time` datetime DEFAULT NULL COMMENT '发货时间',
+    `end_time` datetime DEFAULT NULL COMMENT '交易完成时间',
+    `close_time` datetime DEFAULT NULL COMMENT '交易关闭时间',
+    `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `order_no_index` (`order_no`) USING BTREE
+  ) ENGINE=InnoDB AUTO_INCREMENT=118 DEFAULT CHARSET=utf8;
+  ````
+
+- **订单子表**
+
+  ````sql
+  CREATE TABLE `mmall_order_item` (
+    `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '订单子表id',
+    `user_id` int(11) DEFAULT NULL,
+    `order_no` bigint(20) DEFAULT NULL,
+    `product_id` int(11) DEFAULT NULL COMMENT '商品id',
+    `product_name` varchar(100) DEFAULT NULL COMMENT '商品名称',
+    `product_image` varchar(500) DEFAULT NULL COMMENT '商品图片地址',
+    `current_unit_price` decimal(20,2) DEFAULT NULL COMMENT '生成订单时的商品单价，单位是元,保留两位小数',
+    `quantity` int(10) DEFAULT NULL COMMENT '商品数量',
+    `total_price` decimal(20,2) DEFAULT NULL COMMENT '商品总价,单位是元,保留两位小数',
+    `create_time` datetime DEFAULT NULL,
+    `update_time` datetime DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `order_no_index` (`order_no`) USING BTREE,
+    KEY `order_no_user_id_index` (`user_id`,`order_no`) USING BTREE
+  ) ENGINE=InnoDB AUTO_INCREMENT=135 DEFAULT CHARSET=utf8;
+  ````
+
+- **支付信息表**
+
+  ````sql
+  CREATE TABLE `mmall_pay_info` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `user_id` int(11) DEFAULT NULL COMMENT '用户id',
+    `order_no` bigint(20) DEFAULT NULL COMMENT '订单号',
+    `pay_platform` int(10) DEFAULT NULL COMMENT '支付平台:1-支付宝,2-微信',
+    `platform_number` varchar(200) DEFAULT NULL COMMENT '支付宝支付流水号',
+    `platform_status` varchar(20) DEFAULT NULL COMMENT '支付宝支付状态',
+    `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+    PRIMARY KEY (`id`)
+  ) ENGINE=InnoDB AUTO_INCREMENT=63 DEFAULT CHARSET=utf8;
+  ````
+
+- ​
+
+
 
 
 
