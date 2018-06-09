@@ -1,10 +1,10 @@
 #  集成支付宝的支付功能
 
-> **利用官方Demo，快速集成支付宝 `当面付-扫码支付` **
+> **利用官方Demo，快速集成支付宝 `当面付-扫码支付` ** 
 
-- **下载并调试 [当面付Demo](https://support.open.alipay.com/docs/doc.htm?spm=a219a.7386797.0.0.k0rwWc&treeId=193&articleId=105201&docType=1) ** 
+-  **下载并调试 [当面付Demo](https://support.open.alipay.com/docs/doc.htm?spm=a219a.7386797.0.0.k0rwWc&treeId=193&articleId=105201&docType=1) ** 
 
-  - [修改属性文件]() 并运行。
+  - [修改属性文件](https://github.com/gushizone/mmall/wiki/alipay#zfbinfoproperties) 并运行。
 
     > 若请求成功并响应了二维码链接，即表示成功。
 
@@ -15,7 +15,7 @@
   > 将 `com.alipay.demo.trade.Main` 和 `com.alipay.demo.trade.DemoHbRunner` ，转移至项目，运行 `Main` 验证转移成功。
 
   - 属性文件： `zfbinfo.properties` 
-  - [SDK]()
+  - [SDK](https://github.com/gushizone/mmall/wiki/alipay#sdk%E6%B7%BB%E5%8A%A0)
 
 - **[核心代码整合](https://github.com/gushizone/mmall/blob/da2015d0b6de4857d55b6c6dc63f118093dfc773/src/main/java/org/mmall/service/impl/OrderServiceImpl.java#L77-L199)**
 
