@@ -1,3 +1,5 @@
+> [项目环境部署]()
+
 # 技术点
 
 ## 常用对象和设计思想
@@ -233,7 +235,11 @@
 
 ## 表结构
 
+> **后悔药-时间戳** ：`create_time` ， `update_time` 。
+
 - **用户表** 
+
+  > 密码使用MD5非对称加密。
 
   ````sql
   CREATE TABLE `mmall_user` (
@@ -253,6 +259,8 @@
   ````
 
 - **品类表** 
+
+  > 允许无限递归。
 
   ````sql
   CREATE TABLE `mmall_category` (
@@ -382,10 +390,6 @@
     PRIMARY KEY (`id`)
   ) ENGINE=InnoDB AUTO_INCREMENT=63 DEFAULT CHARSET=utf8;
   ````
-
-- ​
-
-
 
 
 

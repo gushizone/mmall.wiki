@@ -1,8 +1,8 @@
 #  集成支付宝的支付功能
 
-> **利用官方Demo，快速集成支付宝 `当面付-扫码支付` ** 
+> **利用官方Demo，快速集成支付宝`当面付-扫码支付`** 
 
--  **下载并调试 [当面付Demo](https://support.open.alipay.com/docs/doc.htm?spm=a219a.7386797.0.0.k0rwWc&treeId=193&articleId=105201&docType=1) ** 
+-  **下载并调试 [当面付Demo](https://support.open.alipay.com/docs/doc.htm?spm=a219a.7386797.0.0.k0rwWc&treeId=193&articleId=105201&docType=1)** 
 
   - [修改属性文件](https://github.com/gushizone/mmall/wiki/alipay#zfbinfoproperties) 并运行。
 
@@ -47,7 +47,7 @@
 | [当面付产品介绍](https://docs.open.alipay.com/194/105072#s1) | `条码支付` , **`扫码支付`** , `云监控` 等            |
 | [扫码支付接入指引](https://docs.open.alipay.com/194/106078) | 扫码支付的接入流程。（开发时，部分功能了解即可）                 |
 | **[当面付快速接入](https://docs.open.alipay.com/194/105170)** | `条码支付` , **`扫码支付`** , `退款` , `对账` , **`接口调用结果码`** 等。 |
-| [当面付接入必读](https://docs.open.alipay.com/194/105322) | **`商户接入规范标准化` ** , **`避免单边账`** 。         |
+| [当面付接入必读](https://docs.open.alipay.com/194/105322) | **`商户接入规范标准化`** , **`避免单边账`** 。          |
 | [当面付进阶功能](https://docs.open.alipay.com/194/105190) | `优惠金额` , `指定收款支付宝账号` , `商品信息同步` 。        |
 | **[当面付异步通知-仅用于扫码支付](https://docs.open.alipay.com/194/103296)** | **`支付宝回调字段说明`** , `服务器异步通知页面特性` , **`异步返回结果的验签`** 。 |
 | [当面付SDK&Demo](https://support.open.alipay.com/docs/doc.htm?spm=a219a.7386797.0.0.k0rwWc&treeId=193&articleId=105201&docType=1) | **[开放平台服务端SDK](https://docs.open.alipay.com/54/103419)** , `当面付Demo` 。 |
@@ -59,6 +59,8 @@
 ![支付宝扫码支付主业务流程](https://raw.githubusercontent.com/gushizone/MyNotes/master/%E6%94%AF%E4%BB%98%E5%B9%B3%E5%8F%B0/alipay/%E6%94%AF%E4%BB%98%E5%AE%9D%E6%89%AB%E7%A0%81%E6%94%AF%E4%BB%98%E4%B8%BB%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B.png)
 
 ### 扫码支付接口调用流程
+
+> 本项目没有使用 `alipay.trade.query` 主动轮询支付宝的获取交易状态。// TODO
 
 ![扫码支付接口调用流程](https://raw.githubusercontent.com/gushizone/MyNotes/master/%E6%94%AF%E4%BB%98%E5%B9%B3%E5%8F%B0/alipay/%E6%89%AB%E7%A0%81%E6%94%AF%E4%BB%98%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E6%B5%81%E7%A8%8B.jpg)
 
@@ -139,6 +141,10 @@ heartbeat_duration = 900
 
 - **修改订单状态** 及 **记录支付信息**
 
+
+## 主动轮询（//TODO）
+
+> 本项目没有使用 `alipay.trade.query` 主动轮询支付宝的获取交易状态。// TODO
 
 # 附录
 
