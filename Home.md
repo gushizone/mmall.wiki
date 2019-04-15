@@ -1,16 +1,16 @@
-> [项目环境部署]()
+> [项目环境部署](https://github.com/gushizone/mmall/wiki/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2)
 
-# 技术点
+# 技术要点
 
 ## 常用对象和设计思想
 
 - **通用类**
 
-  | 通用类                     | 说明                                       |
-  | ----------------------- | ---------------------------------------- |
-  | `Const`                 | 常量类，封装所有可见常量。（可以直接使用 `==` 进行比较）          |
-  | `ResponseCode`          | 响应编码的枚举类。                                |
-  | **`ServerResponse<T>`** | [ServerResponse<T>]() 高复用服务响应对象。         |
+  | 通用类                  | 说明                                                         |
+  | ----------------------- | ------------------------------------------------------------ |
+  | `Const`                 | 常量类，封装所有可见常量。（可以直接使用 `==` 进行比较）     |
+  | `ResponseCode`          | 响应编码的枚举类。                                           |
+  | **`ServerResponse<T>`** | [ServerResponse<T>](<https://github.com/gushizone/mmall/blob/v1.0/src/main/java/org/mmall/common/ServerResponse.java>) 高复用服务响应对象。 |
   | `TokenCache`            | [Guava Cache](https://github.com/google/guava/wiki/CachesExplained) 通用类。用于存放 `token` 。 |
 
 - **常用工具类**
@@ -23,7 +23,7 @@
   | `BigDecimalUtil` | 利用 `BigDecimal` 进行商业运行（解决 `Java浮点型` 运算精度丢失问题）。 |
   | `FTPUtil`        | 利用 `FTPClient` 进行上传（多服务器）。               |
 
-# 开发利器
+# 开发利器（//TODO）
 
 
 
