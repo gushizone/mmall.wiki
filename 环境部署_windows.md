@@ -8,8 +8,8 @@
 
 ```bash
 # nginx 
-127.0.0.1 img.happymmall.com
-127.0.0.1 tomcat.imooc.com
+127.0.0.1 img.mmall.com
+127.0.0.1 tomcat.mmall.com
 ```
 
 ## FTPServer
@@ -38,13 +38,13 @@
 
 ```wiki
 # 测试hosts（若nginx屏蔽首页，会显示 403 Forbidden）
-http://img.happymmall.com/
+http://img.mmall.com/
 
 # 测试图片，目录转发
-http://img.happymmall.com/boy.jpg
+http://img.mmall.com/boy.jpg
 
 # 测试反向代理，域名转发/IP端口转发
-http://tomcat.imooc.com/
+http://tomcat.mmall.com/
 ```
 
 使配置生效

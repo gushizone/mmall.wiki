@@ -115,13 +115,13 @@ $ sudo wget [地址]
 # mv jdk-8u211-linux-x64.rpm?AuthParam=1556707371_2168f57e84a9cc5e21aade3cd2dfaf3c jdk-8u211-linux-x64.rpm
 
 # 解压安装
-sudo rpm -ivd jdk-8u211-linux-x64.rpm
+$ sudo rpm -ivd jdk-8u211-linux-x64.rpm
 
 # 安装位置
-cd /usr/java/jdk1.8.0_211-amd64
+$ cd /usr/java/jdk1.8.0_211-amd64
 
 # 配置环境变量(文件尾追加内容)
-sudo vim /etc/profile
+$ sudo vim /etc/profile
 ============================
 export JAVA_HOME=/usr/java/jdk1.8.0_211-amd64
 export CLASSPATH=.:$JAVA_HOME/jre/lib/rt.jar:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
@@ -129,45 +129,45 @@ export PATH=$JAVA_HOME/bin:$PATH
 ============================
 
 # 使配置生效
-source /etc/profile
+$ source /etc/profile
 
 # 验证
-java -version
+$ java -version
 ```
 
 # Tomcat
 
 ```bash
 # 下载
-wget http://learning.happymmall.com/tomcat/apache-tomcat-7.0.73.tar.gz
+$ wget http://learning.happymmall.com/tomcat/apache-tomcat-7.0.73.tar.gz
 
 # 解压
-tar -zxvf apache-tomcat-7.0.73.tar.gz
+$ tar -zxvf apache-tomcat-7.0.73.tar.gz
 
 # 修改字符编码
-cd apache-tomcat-7.0.73
-sudo vim conf/server.xml
+$ cd apache-tomcat-7.0.73
+$ sudo vim conf/server.xml
 # 输入/8080搜索，
 ===================
 URIEncoding="UTF-8"
 ===================
 
 # 配置环境变量
-sudo vim /etc/profile
+$ sudo vim /etc/profile
 ============================
 export CATALINA_HOME=/developer/apache-tomcat-7.0.73
 ============================
 # 使配置生效
-source /etc/profile
+$ source /etc/profile
 
 # 启动验证
-cd bin/
-sudo ./startup.sh
+$ cd bin/
+$ sudo ./startup.sh
 ```
 
 ```bash
 # 打开centOs防火墙端口
-sudo vi /etc/sysconfig/iptables
+$ sudo vi /etc/sysconfig/iptables
 ===============================================================
 # tomcat
 -A INPUT -m state --state NEW -m tcp -p tcp --dport 8080 -j ACCEPT
@@ -178,7 +178,7 @@ sudo vi /etc/sysconfig/iptables
 COMMIT
 ==============================================================
 # 重启生效
-sudo service iptables restart
+$ sudo service iptables restart
 ```
 
 ```bash
@@ -204,7 +204,7 @@ $ sudo wget http://learning.happymmall.com/maven/apache-maven-3.0.5-bin.tar.gz
 $ sudo  tar -zxvf apache-maven-3.0.5-bin.tar.gz
 
 # 设置环境变量
-sudo vim /etc/profile
+$ sudo vim /etc/profile
 =============================================
 export MAVEN_HOME=/developer/apache-maven-3.0.5
 export PATH=$JAVA_HOME/bin:$MAVEN_HOME/bin:$PATH
@@ -220,23 +220,23 @@ $ mvn -version
 
 ```bash
 # 安装
-sudo yum -y install vsftpd
+$ sudo yum -y install vsftpd
 # 创建上传目录
-cd /
-sudo mkdir ftpfile
-cd ftpfile
+$ cd /
+$ sudo mkdir ftpfile
+$ cd ftpfile
 
 # 创建匿名用户（可以上传，不能登陆）
-sudo useradd ftpuser -d /ftpfile/ -s /sbin/nologin
-sudo chown -R ftpuser.ftpuser /ftpfile/
+$ sudo useradd ftpuser -d /ftpfile/ -s /sbin/nologin
+$ sudo chown -R ftpuser.ftpuser /ftpfile/
 # 设置密码（提示密码过于简单，重复输入即可）
-sudo passwd ftpuser
+$ sudo passwd ftpuser
 ```
 
 ```bash
 # vsftpd 配置
-whereis vsftpd
-sudo vim /etc/vsftpd/vsftpd.conf
+$ whereis vsftpd
+$ sudo vim /etc/vsftpd/vsftpd.conf
 ==============================================
 # 修改关闭匿名访问
 anonymous_enable=NO
@@ -257,19 +257,19 @@ chroot_list_file=/etc/vsftpd/chroot_list
 ==============================================
 
 # 添加用户列表
-cd /etc/vsftpd/
-sudo vim chroot_list
+$ cd /etc/vsftpd/
+vsudo vim chroot_list
 ==========
 ftpuser
 ==========
 
 # 重启服务
-sudo service vsftpd restart
+$ sudo service vsftpd restart
 ```
 
 ```bash
 # 防火墙配置
-sudo vi /etc/sysconfig/iptables
+$ sudo vi /etc/sysconfig/iptables
 =========================================
 # vsftpd
 -A INPUT -p TCP --dport 61001:62000 -j ACCEPT
@@ -281,12 +281,12 @@ sudo vi /etc/sysconfig/iptables
 -A OUTPUT -p TCP --dport 21 -j ACCEPT
 =========================================
 # 重启服务
-sudo service iptables restart
+$ sudo service iptables restart
 ```
 
 ```bash
 # 新建首页
-sudo vim index.html
+vsudo vim index.html
 ===============
 here is ftpfile
 /ftpfile
@@ -299,12 +299,12 @@ here is ftpfile
 
 ```bash
 # 若进入目录看不得文件
-sudo vim /etc/selinux/config
+$ sudo vim /etc/selinux/config
 =============================
 SELINUX=disabled
 =============================
 # 重启
-reboot
+$ reboot
 ```
 
 # Nginx
