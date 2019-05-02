@@ -24,7 +24,7 @@ $ sudo service vsftpd restart
 
 ```bash
 $ ipconfig
-#  ... inet addr:192.168.1.1 ...
+#  ... inet addr:192.168.1.134 ...
 ```
 
 虚拟机推荐设置 `静态IP`
@@ -47,7 +47,7 @@ $ service network restart
 > Mac 自带Shell 即可； Windows 推荐 `Xshell` 。
 
 ```bash
-$ ssh gushi@192.168.1.1
+$ ssh gushi@192.168.1.134
 ```
 
 ```bash
