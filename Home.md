@@ -1,4 +1,7 @@
-> [项目环境部署](https://github.com/gushizone/mmall/wiki/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2)
+> 项目环境部署
+>
+> - [Windows]()
+> - [Linux]()
 
 # 技术要点
 
