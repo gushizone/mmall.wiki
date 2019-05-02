@@ -1,7 +1,7 @@
 > 项目环境部署
 >
-> - [Windows]()
-> - [Linux]()
+> - [Windows](https://github.com/gushizone/mmall/wiki/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2_windows)
+> - [Linux](https://github.com/gushizone/mmall/wiki/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2_Linux)
 
 # 技术要点
 
