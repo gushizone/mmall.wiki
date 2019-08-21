@@ -29,6 +29,10 @@ $ ipconfig
 
 虚拟机推荐设置 `静态IP`
 
+> `dhcp` : 路由和网关都会自适应。
+>
+> `static` : 静态路由，网关不会变。
+
 ```bash
 $ cd /etc/sysconfig/network-scripts/
 $ vi ifcfg-eth0
@@ -37,7 +41,7 @@ BOOTPROTO="static"
 IPADDR="192.168.1.134"
 ONBOOT="yes"
 ====================================
-$ service network restart
+$ sudo service network restart
 ```
 
 ## **`客户端`**
@@ -62,7 +66,7 @@ $ ll
 
 **用户授权**
 
-修改文件后，使用 `sudo` 即可使用 `root` 用户权限。
+修改文件后，使用 `sudo` 即可获取 `root` 用户权限。
 
 ```bash
 $ vi /etc/sudoers
@@ -113,6 +117,9 @@ $ sudo wget [地址]
 
 # 下载文件名如包含认证信息，可重命名
 # mv jdk-8u211-linux-x64.rpm?AuthParam=1556707371_2168f57e84a9cc5e21aade3cd2dfaf3c jdk-8u211-linux-x64.rpm
+
+# 授权
+sudo chmod 777 jdk-8u211-linux-x64.rpm
 
 # 解压安装
 $ sudo rpm -ivd jdk-8u211-linux-x64.rpm
@@ -218,7 +225,12 @@ $ mvn -version
 
 # Vsftpd
 
+**vsftpd** : "very secure FTP daemon" 的缩写，是一个免费的，开源的 ftp 服务器软件。小巧轻快，安全易用，支持虚拟用户，支持带宽限制等功能。
+
 ```bash
+# 检查是否安装
+$ rpm -qa| grep vsftpd
+
 # 安装
 $ sudo yum -y install vsftpd
 # 创建上传目录
@@ -309,6 +321,8 @@ $ reboot
 
 # Nginx
 
+**Nginx** : 是轻量级的 Web 服务器，也是一款反向代理服务器。 
+
 ```bash
 # 相关依赖安装
 $ sudo yum install gcc-c++
@@ -354,7 +368,7 @@ $ sudo service iptables restart
 # 修改配置
 $ cd /usr/local/nginx/conf
 
-vim nginx.conf
+$ vim nginx.conf
 ==========================
 # vhost
 include vhost/*.conf;
@@ -363,7 +377,7 @@ include vhost/*.conf;
 $ mkdir vhost
 ```
 
-## 配置 : 端口转发
+## 配置 : 指向端口
 
 ```bash
 $ vi tomcat.mmall.com.conf
@@ -387,7 +401,7 @@ server {
 }
 ```
 
-## 配置 : 目录转发
+## 配置 : 指向目录
 
 ```bash
 $ vi image.mmall.com.conf
@@ -417,6 +431,11 @@ server {
 ```
 
 ## 验证
+
+```bash
+# 重启 nginx
+$ sudo nginx -s reload
+```
 
 > **如果是在虚拟环境下，需要修改本地 `hosts`。** 
 

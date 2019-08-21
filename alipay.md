@@ -56,13 +56,13 @@
 
 ### 扫码支付主业务流程
 
-![支付宝扫码支付主业务流程](https://raw.githubusercontent.com/gushizone/MyNotes/master/%E6%94%AF%E4%BB%98%E5%B9%B3%E5%8F%B0/alipay/%E6%94%AF%E4%BB%98%E5%AE%9D%E6%89%AB%E7%A0%81%E6%94%AF%E4%BB%98%E4%B8%BB%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B.png)
+![支付宝扫码支付主业务流程](https://raw.githubusercontent.com/gushizone/developer/master/picture/alipay_扫码支付主业务流程.png)
 
 ### 扫码支付接口调用流程
 
 > 本项目没有使用 `alipay.trade.query` 主动轮询支付宝的获取交易状态。// TODO
 
-![扫码支付接口调用流程](https://raw.githubusercontent.com/gushizone/MyNotes/master/%E6%94%AF%E4%BB%98%E5%B9%B3%E5%8F%B0/alipay/%E6%89%AB%E7%A0%81%E6%94%AF%E4%BB%98%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E6%B5%81%E7%A8%8B.jpg)
+![扫码支付接口调用流程](https://raw.githubusercontent.com/gushizone/developer/master/picture/alipay_扫码支付接口调用流程.jpg)
 
 ## `zfbinfo.properties`
 
